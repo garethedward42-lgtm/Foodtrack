@@ -1,35 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#146c58">
-<title>FoodTrack</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header><div class="brand">🥑 FoodTrack</div><div id="today"></div></header>
-<main>
-<section class="welcome"><h1>Your daily food diary</h1><p>Keep track of what you eat, one day at a time.</p></section>
-<section class="summary">
-  <div class="calorie"><span>Calories today</span><strong id="totalCalories">0</strong><small>kcal</small></div>
-  <div class="target"><label for="goal">Daily target</label><input id="goal" type="number" min="1" value="2000"><div class="track"><div id="progress"></div></div><small id="remaining">2,000 kcal remaining</small></div>
-</section>
-<section class="panel"><h2>Nutrition</h2><div class="macros">
-<div><b id="protein">0g</b><span>Protein</span></div><div><b id="carbs">0g</b><span>Carbs</span></div><div><b id="fat">0g</b><span>Fat</span></div>
-</div></section>
-<section class="panel"><h2>Add food</h2>
-<form id="foodForm">
-<label>Food or drink<input id="foodName" placeholder="e.g. porridge, banana, coffee" required maxlength="80"></label>
-<div class="fields">
-<label>Calories<input id="calories" type="number" min="0" placeholder="kcal" required></label>
-<label>Protein (g)<input id="p" type="number" min="0" step="0.1" value="0"></label>
-<label>Carbs (g)<input id="c" type="number" min="0" step="0.1" value="0"></label>
-<label>Fat (g)<input id="f" type="number" min="0" step="0.1" value="0"></label>
-</div><button type="submit">＋ Add to diary</button>
-</form></section>
-<section class="panel"><div class="listhead"><h2>Today's food</h2><button id="clear" class="quiet" type="button">Clear day</button></div><div id="entries" class="entries"><p class="empty">Nothing logged yet. Add your first food above.</p></div></section>
-<p class="foot">Your diary is saved on this device.</p>
-</main>
-<script src="app.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#146c58"><title>FoodTrack</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div class="brand">🥑 FoodTrack</div><div id="today"></div></header><main>
+<section class="welcome"><h1>Your daily food diary</h1><p>Search foods and add their nutrition automatically.</p></section>
+<section class="summary"><div class="calorie"><span>Calories today</span><strong id="totalCalories">0</strong><small>kcal</small></div><div class="target"><label for="goal">Daily target</label><input id="goal" type="number" min="1" value="2000"><div class="track"><div id="progress"></div></div><small id="remaining">2,000 kcal remaining</small></div></section>
+<section class="panel"><h2>Nutrition today</h2><div class="macros"><div><b id="protein">0g</b><span>Protein</span></div><div><b id="carbs">0g</b><span>Carbs</span></div><div><b id="fat">0g</b><span>Fat</span></div></div><div class="extras"><span>Fibre <b id="fibre">0g</b></span><span>Sugar <b id="sugar">0g</b></span><span>Salt <b id="salt">0g</b></span></div></section>
+<section class="panel"><h2>Find a food</h2><p class="hint">Search a food or branded product. Choose a result, set your portion, then add it.</p><form id="searchForm"><label>Food name or product<input id="search" placeholder="e.g. porridge oats, Weetabix, banana" required></label><button type="submit" id="searchBtn">Search nutrition database</button></form><div id="status" class="hint" aria-live="polite"></div><div id="results"></div></section>
+<section class="panel" id="portionPanel" hidden><h2 id="selectedName">Selected food</h2><label for="grams">Your portion (grams)</label><input id="grams" type="number" min="1" value="100"><div id="preview" class="preview"></div><button id="addSelected" type="button">＋ Add portion to diary</button><p class="hint">Nutrition values are estimates based on the database entry and your portion.</p></section>
+<section class="panel"><div class="listhead"><h2>Today's food</h2><button id="clear" class="quiet" type="button">Clear day</button></div><div id="entries" class="entries"></div></section><p class="foot">Diary stored on this device. Food data provided by Open Food Facts where available.</p></main><script src="app.js"></script></body></html>
