@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>NexDesk</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="desktop" tabindex="0">
+  <div class="desktop-icons">
+    <button class="desk-icon" data-open="computer"><span>🖥️</span><small>This PC</small></button>
+    <button class="desk-icon" data-open="files"><span>📁</span><small>Files</small></button>
+    <button class="desk-icon" data-open="browser"><span>🌐</span><small>Browser</small></button>
+    <button class="desk-icon" data-open="notes"><span>📝</span><small>Notes</small></button>
+  </div>
+  <div id="windows"></div>
+  <div id="start-menu" class="start-menu hidden">
+    <div class="start-search">⌕ <span>Search apps and the web</span></div>
+    <h3>Pinned</h3><div class="pinned">
+      <button data-open="files">📁<small>Files</small></button><button data-open="browser">🌐<small>Browser</small></button>
+      <button data-open="notes">📝<small>Notes</small></button><button data-open="computer">🖥️<small>This PC</small></button>
+    </div>
+    <div class="start-footer"><span>● User</span><span>NexDesk</span></div>
+  </div>
+  <div id="context-menu" class="context-menu hidden"><button data-open="notes">New note</button><button data-open="files">Open Files</button><button id="refresh">Refresh desktop</button></div>
+  <nav class="taskbar">
+    <button id="start-button" class="start-button" aria-label="Start">▦</button>
+    <button class="task-search" data-open="browser">⌕ <span>Search</span></button>
+    <div class="task-pins"><button data-open="files" title="Files">📁</button><button data-open="browser" title="Browser">🌐</button><button data-open="notes" title="Notes">📝</button></div>
+    <div class="tray"><span id="wifi">◉</span><span id="clock">--:--</span></div>
+  </nav>
+</div><script src="app.js"></script></body></html>
