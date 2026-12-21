@@ -1,0 +1,9 @@
+{
+  "name": "nexdj",
+  "version": "0.1.0",
+  "description": "Four-deck DJ workstation prototype",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win" },
+  "devDependencies": { "electron": "^35.0.0", "electron-builder": "^26.0.12" },
+  "build": { "appId": "uk.co.nexdj.desktop", "productName": "NexDJ", "files": ["main.js", "index.html", "styles.css", "app.js"], "win": { "target": ["nsis", "portable"] } }
+}
