@@ -1,3 +1,4 @@
+import { BarcodeScanner, BarcodeFormat } from "@capacitor-mlkit/barcode-scanning";
 const $=id=>document.getElementById(id);
 const dateKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 let diary=JSON.parse(localStorage.getItem("foodtrack-diary")||"{}"),goal=Number(localStorage.getItem("foodtrack-goal")||2000),selected=null;
@@ -16,3 +17,30 @@ function preview(){if(!selected)return;const g=Math.max(1,n($("grams").value)||1
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();searchFood($("search").value.trim())});$("grams").addEventListener("input",preview);
 $("addSelected").addEventListener("click",()=>{if(!selected)return;const g=Math.max(1,n($("grams").value)||100),m=g/100,t=selected.per100;const item={name:selected.name,grams:g,calories:t.calories*m,p:t.p*m,c:t.c*m,f:t.f*m,fibre:t.fibre*m,sugar:t.sugar*m,salt:t.salt*m};(diary[dateKey()]??=[]).push(item);selected=null;$("portionPanel").hidden=true;$("status").textContent="Added to today's diary.";$("results").innerHTML="";$("search").value="";save()});
 $("goal").addEventListener("change",e=>{goal=Math.max(1,n(e.target.value)||2000);save()});$("entries").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;items().splice(Number(b.dataset.i),1);save()});$("clear").addEventListener("click",()=>{if(confirm("Clear all food entries for today?")){diary[dateKey()]=[];save()}});render();
+async function lookupBarcode(code){
+ const clean=String(code||"").replace(/[^0-9]/g,"");
+ if(!clean){$("status").textContent="Please scan or enter a product barcode.";return}
+ $("status").textContent="Looking up barcode "+clean+"…";$("results").innerHTML="";
+ try{
+  const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(clean)+".json?fields=product_name,generic_name,brands,quantity,nutriments");
+  if(!r.ok)throw Error("Network response");
+  const data=await r.json(),p=data.product;
+  if(data.status!==1||!p||!p.nutriments){$("status").textContent="No nutrition record found for this barcode. Try searching by product name.";return}
+  if(!p.product_name&&!p.generic_name)p.product_name="Barcode "+clean;
+  $("status").textContent="Barcode found. Check the product and nutrition before adding.";
+  choose(p);
+ }catch(e){$("status").textContent="Couldn't look up this barcode. Check your internet connection and try again."}
+}
+$("lookupBarcode").addEventListener("click",()=>lookupBarcode($("barcodeInput").value));
+$("barcodeInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lookupBarcode(e.target.value)}});
+$("scanBarcode").addEventListener("click",async()=>{
+ try{
+  const supported=await BarcodeScanner.isSupported();
+  if(!supported){$("status").textContent="Barcode scanning isn't available on this device. Enter the barcode manually below.";return}
+  const module=await BarcodeScanner.isGoogleBarcodeScannerModuleAvailable();
+  if(!module){$("status").textContent="Preparing Google's barcode scanner. Please try Scan again in a moment.";await BarcodeScanner.installGoogleBarcodeScannerModule();return}
+  const result=await BarcodeScanner.scan({formats:[BarcodeFormat.Ean13,BarcodeFormat.Ean8,BarcodeFormat.UpcA,BarcodeFormat.UpcE]});
+  const code=result.barcodes&&result.barcodes[0]&&result.barcodes[0].rawValue;
+  if(code){$("barcodeInput").value=code;await lookupBarcode(code)}else{$("status").textContent="No barcode detected. Please try again."}
+ }catch(e){$("status").textContent="Scanner couldn't start. Check Google Play services, or enter the barcode manually."}
+});
