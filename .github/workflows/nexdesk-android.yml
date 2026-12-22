@@ -1,5 +1,7 @@
 name: Build NexDesk Android APK
 on:
+  schedule:
+    - cron: '37 2 * * *'
   push:
     paths:
       - 'nexdesk/**'
