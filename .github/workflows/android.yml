@@ -5,6 +5,13 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android.yml'
 permissions:
   contents: read
 jobs:
