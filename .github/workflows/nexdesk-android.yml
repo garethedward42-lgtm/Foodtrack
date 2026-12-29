@@ -7,6 +7,9 @@ on:
       - 'nexdesk/**'
       - '.github/workflows/nexdesk-android.yml'
   workflow_dispatch:
+concurrency:
+  group: nexdesk-android-build
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
