@@ -7,6 +7,8 @@
     <button class="desk-icon" data-open="files"><span>📁</span><small>Files</small></button>
     <button class="desk-icon" data-open="browser"><span>🌐</span><small>Browser</small></button>
     <button class="desk-icon" data-open="notes"><span>📝</span><small>Notes</small></button>
+    <button class="desk-icon" data-open="installed-apps"><span>▦</span><small>All apps</small></button>
+    <div id="pinned-desktop"></div>
   </div>
   <div id="windows"></div>
   <div id="start-menu" class="start-menu hidden">
@@ -15,13 +17,15 @@
       <button data-open="files">📁<small>Files</small></button><button data-open="browser">🌐<small>Browser</small></button>
       <button data-open="notes">📝<small>Notes</small></button><button data-open="computer">🖥️<small>This PC</small></button>
     </div>
+    <div id="android-pinned" class="pinned android-pinned"></div>
+    <div class="start-all-apps"><button data-open="installed-apps">▦ &nbsp; All apps</button></div>
     <div class="start-footer"><span>● User</span><span>NexDesk</span></div>
   </div>
-  <div id="context-menu" class="context-menu hidden"><button data-open="notes">New note</button><button data-open="files">Open Files</button><button id="refresh">Refresh desktop</button></div>
+  <div id="context-menu" class="context-menu hidden"><button data-open="notes">New note</button><button data-open="files">Open Files</button><button data-open="installed-apps">All apps</button><button id="refresh">Refresh desktop</button></div>
   <nav class="taskbar">
     <button id="start-button" class="start-button" aria-label="Start">▦</button>
-    <button class="task-search" data-open="browser">⌕ <span>Search</span></button>
-    <div class="task-pins"><button data-open="files" title="Files">📁</button><button data-open="browser" title="Browser">🌐</button><button data-open="notes" title="Notes">📝</button></div>
+    <button class="task-search" data-open="installed-apps">⌕ <span>Search apps</span></button>
+    <div class="task-pins"><button data-open="files" title="Files">📁</button><button data-open="browser" title="Browser">🌐</button><button data-open="notes" title="Notes">📝</button><button data-open="installed-apps" title="All apps">▦</button></div>
     <div class="tray"><span id="wifi">◉</span><span id="clock">--:--</span></div>
   </nav>
 </div><script src="app.js"></script></body></html>
