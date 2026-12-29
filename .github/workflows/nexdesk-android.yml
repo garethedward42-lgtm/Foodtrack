@@ -25,6 +25,8 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npx cap add android
+      - name: Install NexDesk native Android app launcher
+        run: node scripts/patch-android.js
       - run: npx cap sync android
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug
